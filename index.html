@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#0A0A0A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <title>nikeuzz — All Or Nothing Shop</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;900&family=Playfair+Display:ital@1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- LOADER -->
+    <div id="loader">
+      <div class="loader-inner">
+        <div class="loader-crown">♛</div>
+        <div class="loader-text">nikeuzz</div>
+        <div class="loader-sub">ALL OR NOTHING SHOP</div>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- CART OVERLAY & SIDEBAR -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <div id="cart-sidebar" class="cart-sidebar">
+      <div class="cart-header">
+        <div class="cart-title-wrap">
+          <span class="cart-icon-big"><i class="fas fa-shopping-bag"></i></span>
+          <h3 data-i18n="cart">КОРЗИНА</h3>
+        </div>
+        <button id="close-cart" class="close-btn">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div id="cart-items" class="cart-items">
+        <div class="cart-empty">
+          <div class="cart-empty-icon"><i class="fas fa-shopping-bag"></i></div>
+          <p data-i18n="cart_empty">В корзине нет товаров.</p>
+          <span data-i18n="cart_empty_sub">Добавьте что-нибудь!</span>
+        </div>
+      </div>
+      <div class="cart-footer" id="cart-footer" style="display: none">
+        <div class="cart-total">
+          <span data-i18n="total">ИТОГО</span>
+          <span id="cart-total-price" class="cart-total-price">0 сум</span>
+        </div>
+        <button class="btn-checkout" id="checkout-btn">
+          <i class="fab fa-telegram"></i>
+          <span data-i18n="checkout">ОФОРМИТЬ ЗАКАЗ</span>
+        </button>
+        <button class="btn-clear" id="clear-cart-btn">
+          <span data-i18n="clear_cart">Очистить корзину</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SEARCH OVERLAY -->
+    <div id="search-overlay" class="search-overlay">
+      <button id="close-search" class="search-close-btn">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="search-inner">
+        <div class="search-logo">♛ nikeuzz</div>
+        <h2 data-i18n="search">ПОИСК</h2>
+        <div class="search-input-wrap">
+          <i class="fas fa-search search-icon"></i>
+          <input
+            type="text"
+            id="search-input"
+            data-i18n-placeholder="search_ph"
+            placeholder="Поиск товаров..."
+          />
+          <button class="search-clear" id="search-clear-btn">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div id="search-results" class="search-results"></div>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <header id="main-header">
+      <div class="header-inner">
+        <a href="#" class="logo">
+          <span class="logo-crown">♛</span>
+          <span class="logo-text">nikeuzz</span>
+        </a>
+
+        <!-- DESKTOP NAV -->
+        <nav id="main-nav">
+          <div class="nav-item has-dropdown">
+            <span data-i18n="men">МУЖЧИНАМ</span
+            ><i class="fas fa-chevron-down nav-arrow"></i>
+            <div class="nav-dropdown">
+              <a href="./nike uz.jpg" data-section="new"
+                ><i class="fas fa-tshirt"></i
+                ><span data-i18n="top">Верхняя одежда</span></a
+              >
+              <a href="#section-new" data-section="new"
+                ><i class="fas fa-socks"></i
+                ><span data-i18n="bottom">Низ</span></a
+              >
+              <a href="#section-new" data-section="new"
+                ><i class="fas fa-shoe-prints"></i
+                ><span data-i18n="shoes_nav">Обувь</span></a
+              >
+              <a href="#section-new" data-section="new"
+                ><i class="fas fa-hat-cowboy"></i
+                ><span data-i18n="acc">Аксессуары</span></a
+              >
+            </div>
+          </div>
+          <div class="nav-item has-dropdown">
+            <span data-i18n="women">ЖЕНЩИНАМ</span
+            ><i class="fas fa-chevron-down nav-arrow"></i>
+            <div class="nav-dropdown">
+              <a href="#section-new" data-section="new"
+                ><i class="fas fa-tshirt"></i
+                ><span data-i18n="top">Верхняя одежда</span></a
+              >
+              <a href="#section-new" data-section="new"
+                ><i class="fas fa-shoe-prints"></i
+                ><span data-i18n="shoes_nav">Обувь</span></a
+              >
+            </div>
+          </div>
+          <div class="nav-item has-dropdown">
+            <span data-i18n="caps">ГОЛОВНЫЕ УБОРЫ</span
+            ><i class="fas fa-chevron-down nav-arrow"></i>
+            <div class="nav-dropdown">
+              <a href="#section-new" data-section="new"
+                ><i class="fas fa-hat-cowboy"></i> Snapback</a
+              >
+              <a href="#section-new" data-section="new"
+                ><i class="fas fa-hat-cowboy"></i> Dad Cap</a
+              >
+              <a href="#section-new" data-section="new"
+                ><i class="fas fa-hat-cowboy"></i> Fitted</a
+              >
+            </div>
+          </div>
+          <a
+            class="nav-item nav-link"
+            href="#section-sale"
+            data-section="sale"
+            data-i18n="sale_nav"
+            >СКИДКИ</a
+          >
+          <a
+            class="nav-item nav-link"
+            href="#section-new"
+            data-section="new"
+            data-i18n="new_nav"
+            >НОВИНКИ</a
+          >
+          <a
+            class="nav-item nav-link"
+            href="#section-defect"
+            data-section="defect"
+            data-i18n="defect_nav"
+            >С ДЕФЕКТОМ</a
+          >
+        </nav>
+
+        <div class="header-right">
+          <!-- LANGUAGE SWITCHER -->
+          <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="uz">UZ</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <button class="icon-btn" id="search-btn" title="Search">
+            <i class="fas fa-search"></i>
+          </button>
+          <button class="icon-btn" id="account-btn" title="Telegram">
+            <i class="fab fa-telegram"></i>
+          </button>
+          <button class="icon-btn cart-icon-btn" id="cart-btn">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count" id="cart-count" style="display: none"
+              >0</span
+            >
+          </button>
+          <button class="icon-btn burger" id="burger-btn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- MOBILE / TABLET NAV DRAWER -->
+      <div id="mobile-nav" class="mobile-nav">
+        <div class="mob-header">
+          <div class="mob-logo">♛ nikeuzz</div>
+          <!-- Mobile Lang -->
+          <div class="mob-lang">
+            <button class="lang-btn active" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="uz">UZ</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="mob-links">
+          <a href="#section-new" class="mob-link" data-section="new">
+            <span class="mob-icon"><i class="fas fa-star"></i></span>
+            <span data-i18n="new_nav">НОВИНКИ</span
+            ><i class="fas fa-chevron-right mob-arr"></i>
+          </a>
+          <a href="#section-best" class="mob-link" data-section="best">
+            <span class="mob-icon"><i class="fas fa-trophy"></i></span>
+            <span data-i18n="best_nav">ЛИДЕРЫ ПРОДАЖ</span
+            ><i class="fas fa-chevron-right mob-arr"></i>
+          </a>
+          <a href="#section-sale" class="mob-link" data-section="sale">
+            <span class="mob-icon"><i class="fas fa-tag"></i></span>
+            <span data-i18n="sale_nav">СКИДКИ</span
+            ><i class="fas fa-chevron-right mob-arr"></i>
+          </a>
+          <a href="#section-defect" class="mob-link" data-section="defect">
+            <span class="mob-icon"
+              ><i class="fas fa-exclamation-circle"></i
+            ></span>
+            <span data-i18n="defect_nav">С ДЕФЕКТОМ</span
+            ><i class="fas fa-chevron-right mob-arr"></i>
+          </a>
+          <a href="#section-new" class="mob-link" data-section="new">
+            <span class="mob-icon"><i class="fas fa-male"></i></span>
+            <span data-i18n="men">МУЖЧИНАМ</span
+            ><i class="fas fa-chevron-right mob-arr"></i>
+          </a>
+          <a href="#section-new" class="mob-link" data-section="new">
+            <span class="mob-icon"><i class="fas fa-female"></i></span>
+            <span data-i18n="women">ЖЕНЩИНАМ</span
+            ><i class="fas fa-chevron-right mob-arr"></i>
+          </a>
+          <a href="#section-new" class="mob-link" data-section="new">
+            <span class="mob-icon"><i class="fas fa-hat-cowboy"></i></span>
+            <span data-i18n="caps">ГОЛОВНЫЕ УБОРЫ</span
+            ><i class="fas fa-chevron-right mob-arr"></i>
+          </a>
+          <a
+            href="https://t.me/shokirov7_7"
+            target="_blank"
+            class="mob-link mob-tg"
+          >
+            <span class="mob-icon" style="background: #2aabee20; color: #2aabee"
+              ><i class="fab fa-telegram"></i
+            ></span>
+            <span>TELEGRAM</span
+            ><i class="fas fa-external-link-alt mob-arr"></i>
+          </a>
+        </div>
+        <!-- Bottom Quick Actions -->
+        <div class="mob-actions">
+          <button class="mob-action-btn" id="mob-cart-btn">
+            <i class="fas fa-shopping-bag"></i>
+            <span data-i18n="cart">КОРЗИНА</span>
+            <span
+              class="mob-cart-count"
+              id="mob-cart-count"
+              style="display: none"
+              >0</span
+            >
+          </button>
+          <button class="mob-action-btn mob-action-gold" id="mob-search-btn">
+            <i class="fas fa-search"></i>
+            <span data-i18n="search">ПОИСК</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SLIDESHOW -->
+    <section class="hero" id="home">
+      <div class="hero-slides" id="heroSlides">
+        <div
+          class="hero-slide active"
+          style="
+            background-image: url(&quot;https://images.pexels.com/photos/6258910/pexels-photo-6258910.jpeg&quot;);
+          "
+        ></div>
+        <div
+          class="hero-slide"
+          style="
+            background-image: url(&quot;https://images.pexels.com/photos/11924647/pexels-photo-11924647.jpeg&quot;);
+          "
+        ></div>
+        <div
+          class="hero-slide"
+          style="
+            background-image: url(&quot;https://images.pexels.com/photos/4252937/pexels-photo-4252937.jpeg&quot;);
+          "
+        ></div>
+        <div
+          class="hero-slide"
+          style="
+            background-image: url(&quot;https://images.pexels.com/photos/12725052/pexels-photo-12725052.jpeg&quot;);
+          "
+        ></div>
+        <div
+          class="hero-slide"
+          style="
+            background-image: url(&quot;https://images.pexels.com/photos/5771895/pexels-photo-5771895.jpeg&quot;);
+          "
+        ></div>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-particles" id="particles"></div>
+      <button class="hero-arrow hero-prev" id="heroPrev">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="hero-arrow hero-next" id="heroNext">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+      <div class="hero-dots" id="heroDots"></div>
+
+      <div class="hero-content">
+        <div class="hero-crown animate-in">♛</div>
+        <h1 class="hero-title animate-in delay-1">nikeuzz</h1>
+        <p class="hero-subtitle animate-in delay-2">All Or Nothing</p>
+        <p class="hero-desc animate-in delay-3" data-i18n="hero_desc">
+          Эксклюзивная одежда и обувь в Ташкенте
+        </p>
+        <div class="hero-btns animate-in delay-4">
+          <a href="#section-new" class="hero-btn-main" data-i18n="hero_btn"
+            >НАЧАТЬ ПОКУПКИ</a
+          >
+          <a href="https://t.me/shokirov7_7" target="_blank" class="hero-btn-tg"
+            ><i class="fab fa-telegram"></i
+          ></a>
+        </div>
+        <!-- Mobile stats -->
+        <div class="hero-stats animate-in delay-4">
+          <div class="hero-stat">
+            <span>1000+</span><small data-i18n="stat_items">Товаров</small>
+          </div>
+          <div class="hero-stat-div"></div>
+          <div class="hero-stat">
+            <span>50%</span><small data-i18n="stat_disc">Скидки</small>
+          </div>
+          <div class="hero-stat-div"></div>
+          <div class="hero-stat">
+            <span>24/7</span><small data-i18n="stat_support">Поддержка</small>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll"><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- QUICK CATS (Mobile) -->
+    <div class="quick-cats">
+      <a class="quick-cat" href="#section-new" data-section="new">
+        <div class="qcat-icon"><i class="fas fa-shoe-prints"></i></div>
+        <span data-i18n="shoes">ОБУВЬ</span>
+      </a>
+      <a class="quick-cat" href="#section-new" data-section="new">
+        <div class="qcat-icon"><i class="fas fa-tshirt"></i></div>
+        <span data-i18n="top_tab">ВЕРХ</span>
+      </a>
+      <a class="quick-cat" href="#section-sale" data-section="sale">
+        <div class="qcat-icon qcat-red"><i class="fas fa-tag"></i></div>
+        <span data-i18n="sale_nav">СКИДКИ</span>
+      </a>
+      <a class="quick-cat" href="#section-new" data-section="new">
+        <div class="qcat-icon"><i class="fas fa-hat-cowboy"></i></div>
+        <span data-i18n="caps">КЕПКИ</span>
+      </a>
+      <a class="quick-cat" href="#section-defect" data-section="defect">
+        <div class="qcat-icon qcat-purple"><i class="fas fa-percent"></i></div>
+        <span data-i18n="defect_nav">ДЕФЕКТ</span>
+      </a>
+    </div>
+
+    <!-- NEW ARRIVALS -->
+    <section class="section" id="section-new">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2 class="section-title gold-title" data-i18n="new_title">
+              НОВИНКИ
+            </h2>
+            <span class="section-count">50+</span>
+          </div>
+          <div class="section-tabs">
+            <button class="tab-btn active" data-tab="shoes" data-i18n="shoes">
+              ОБУВЬ
+            </button>
+            <button class="tab-btn" data-tab="top" data-i18n="top_tab">
+              ВЕРХ
+            </button>
+            <button class="tab-btn" data-tab="bottom" data-i18n="bottom_tab">
+              НИЗ
+            </button>
+          </div>
+          <a href="#" class="see-all" id="see-all-new" data-i18n="see_all"
+            >СМОТРЕТЬ ВСЕ →</a
+          >
+        </div>
+        <div class="products-grid" id="new-products-grid"></div>
+      </div>
+    </section>
+
+    <!-- CATEGORY BANNER -->
+    <section class="cat-banner">
+      <div class="cat-item" data-section="new">
+        <div
+          class="cat-bg"
+          style="
+            background-image: url(&quot;https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=800&q=80&quot;);
+          "
+        ></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-content">
+          <span class="cat-label" data-i18n="cat_men">MEN</span>
+          <small data-i18n="cat_men_sub">Мужская коллекция</small>
+        </div>
+      </div>
+      <div class="cat-item" data-section="new">
+        <div
+          class="cat-bg"
+          style="
+            background-image: url(&quot;https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80&quot;);
+          "
+        ></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-content">
+          <span class="cat-label" data-i18n="cat_women">WOMEN</span>
+          <small data-i18n="cat_women_sub">Женская коллекция</small>
+        </div>
+      </div>
+      <div class="cat-item" data-section="new">
+        <div
+          class="cat-bg"
+          style="
+            background-image: url(&quot;https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&q=80&quot;);
+          "
+        ></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-content">
+          <span class="cat-label" data-i18n="cat_caps">CAPS</span>
+          <small data-i18n="cat_caps_sub">Головные уборы</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- BESTSELLERS -->
+    <section class="section dark-section" id="section-best">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2 class="section-title gold-title" data-i18n="best_title">
+              ЛИДЕРЫ ПРОДАЖ
+            </h2>
+            <span class="section-count">50+</span>
+          </div>
+          <a href="#" class="see-all" id="see-all-best" data-i18n="see_all"
+            >СМОТРЕТЬ ВСЕ →</a
+          >
+        </div>
+        <div class="products-grid" id="best-products-grid"></div>
+      </div>
+    </section>
+
+    <!-- SALE -->
+    <section class="section" id="section-sale">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2 class="section-title gold-title" data-i18n="sale_title">
+              СКИДКИ
+            </h2>
+            <span class="section-count sale-count">🔥 50+</span>
+          </div>
+          <a href="#" class="see-all" id="see-all-sale" data-i18n="see_all"
+            >СМОТРЕТЬ ВСЕ →</a
+          >
+        </div>
+        <div class="products-grid" id="sale-products-grid"></div>
+      </div>
+    </section>
+
+    <!-- DEFECT -->
+    <section class="section dark-section" id="section-defect">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2 class="section-title gold-title" data-i18n="defect_title">
+              С ДЕФЕКТОМ
+            </h2>
+            <span class="section-count">50+</span>
+          </div>
+          <a href="#" class="see-all" id="see-all-defect" data-i18n="see_all"
+            >СМОТРЕТЬ ВСЕ →</a
+          >
+        </div>
+        <div class="products-grid" id="defect-products-grid"></div>
+      </div>
+    </section>
+
+    <!-- TG BANNER -->
+    <section class="tg-banner">
+      <div class="tg-glow"></div>
+      <div class="container">
+        <div class="tg-banner-inner">
+          <div class="tg-icon-wrap"><i class="fab fa-telegram"></i></div>
+          <div class="tg-text">
+            <h3 data-i18n="tg_title">Подписывайтесь на наш Telegram канал!</h3>
+            <p data-i18n="tg_sub">Новые поступления, скидки и акции первыми</p>
+          </div>
+          <a href="https://t.me/shokirov7_7" target="_blank" class="btn-tg-big">
+            <i class="fab fa-telegram"></i>
+            <span data-i18n="tg_btn">ОТКРЫТЬ TELEGRAM</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT MODAL -->
+    <div id="product-overlay" class="product-overlay"></div>
+    <div id="product-modal" class="product-modal">
+      <button id="close-modal" class="close-modal">
+        <i class="fas fa-times"></i>
+      </button>
+      <!-- Mobile drag indicator -->
+      <div class="modal-drag-bar"></div>
+      <div class="modal-inner">
+        <div class="modal-images">
+          <div class="modal-main-img">
+            <img id="modal-img" src="" alt="" />
+            <div class="modal-badge" id="modal-badge"></div>
+            <div class="modal-img-overlay">
+              <button class="modal-wish-btn">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-info">
+          <div class="modal-tags" id="modal-tags"></div>
+          <h2 id="modal-title"></h2>
+          <div class="modal-price-row">
+            <span class="modal-new-price" id="modal-new-price"></span>
+            <span class="modal-old-price" id="modal-old-price"></span>
+            <span class="modal-discount" id="modal-discount"></span>
+          </div>
+          <div class="modal-size-section">
+            <div class="modal-size-header">
+              <span class="modal-size-label" data-i18n="size_label"
+                >Размер:</span
+              >
+            </div>
+            <div class="modal-sizes" id="modal-sizes"></div>
+          </div>
+          <p class="modal-desc" id="modal-desc"></p>
+          <div class="modal-actions">
+            <div class="qty-wrap">
+              <button class="qty-btn" id="qty-minus">−</button>
+              <span id="qty-val">1</span>
+              <button class="qty-btn" id="qty-plus">+</button>
+            </div>
+            <button class="btn-add-cart" id="modal-buy-btn">
+              <i class="fas fa-shopping-bag"></i>
+              <span data-i18n="add_cart">В КОРЗИНУ</span>
+            </button>
+          </div>
+          <button class="btn-order-tg" id="tg-order-btn">
+            <i class="fab fa-telegram"></i>
+            <span data-i18n="order_tg">ЗАКАЗАТЬ В TELEGRAM</span>
+          </button>
+          <div class="modal-features">
+            <div class="modal-feature">
+              <i class="fas fa-truck"></i
+              ><span data-i18n="free_del">Бесплатная доставка</span>
+            </div>
+            <div class="modal-feature">
+              <i class="fas fa-undo"></i
+              ><span data-i18n="ret">Возврат 7 дней</span>
+            </div>
+            <div class="modal-feature">
+              <i class="fas fa-shield-alt"></i
+              ><span data-i18n="safe_pay">Безопасная оплата</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast">
+      <i class="fas fa-check-circle"></i><span id="toast-msg"></span>
+    </div>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="bottom-nav" id="bottomNav">
+      <a href="#home" class="bottom-nav-item active" id="bn-home">
+        <i class="fas fa-home"></i><span data-i18n="bn_home">Главная</span>
+      </a>
+      <a href="#section-new" class="bottom-nav-item" id="bn-new">
+        <i class="fas fa-star"></i><span data-i18n="new_nav">Новинки</span>
+      </a>
+      <button class="bottom-nav-item bottom-nav-search" id="bn-search">
+        <i class="fas fa-search"></i><span data-i18n="search">Поиск</span>
+      </button>
+      <button class="bottom-nav-item" id="bn-cart">
+        <i class="fas fa-shopping-bag"></i>
+        <span data-i18n="cart">Корзина</span>
+        <span class="bn-badge" id="bn-badge" style="display: none">0</span>
+      </button>
+      <a
+        href="https://t.me/shokirov7_7"
+        target="_blank"
+        class="bottom-nav-item bottom-nav-tg"
+      >
+        <i class="fab fa-telegram"></i><span>Telegram</span>
+      </a>
+    </nav>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-crown">♛</span>
+            <span class="logo-text">nikeuzz</span>
+          </div>
+          <p class="footer-slogan">All Or Nothing Shop</p>
+          <a
+            href="https://t.me/shokirov7_7"
+            target="_blank"
+            class="footer-tg-btn"
+          >
+            <i class="fab fa-telegram"></i> @shokirov7_7
+          </a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_q">ЕСТЬ ВОПРОСЫ?</h4>
+          <a href="https://t.me/shokirov7_7" target="_blank">@shokirov7_7</a>
+          <p data-i18n="work_hours">11:00 — 23:00 ежедневно</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="nav_title">НАВИГАЦИЯ</h4>
+          <a href="#section-new" data-i18n="new_nav">Новинки</a>
+          <a href="#section-best" data-i18n="best_nav">Лидеры продаж</a>
+          <a href="#section-sale" data-i18n="sale_nav">Скидки</a>
+          <a href="#section-defect" data-i18n="defect_nav">С дефектом</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="company">КОМПАНИЯ</h4>
+          <a href="https://t.me/shokirov7_7" target="_blank" data-i18n="about"
+            >О нас</a
+          >
+          <a
+            href="https://t.me/shokirov7_7"
+            target="_blank"
+            data-i18n="contacts"
+            >Контакты</a
+          >
+          <a href="https://t.me/shokirov7_7" target="_blank" data-i18n="returns"
+            >Возврат</a
+          >
+        </div>
+      </div>
+      <div class="footer-badges">
+        <div class="badge-item">
+          <i class="fas fa-truck"></i>
+          <div>
+            <b data-i18n="free_del">Бесплатная доставка</b
+            ><span data-i18n="free_del_sub">от 799 000 сум</span>
+          </div>
+        </div>
+        <div class="badge-item">
+          <i class="fab fa-telegram"></i>
+          <div>
+            <b data-i18n="support">Поддержка в Telegram</b
+            ><span>@shokirov7_7</span>
+          </div>
+        </div>
+        <div class="badge-item">
+          <i class="fas fa-box-open"></i>
+          <div>
+            <b data-i18n="ret">Возврат 7 дней</b
+            ><span data-i18n="ret_sub">В течение 7 дней</span>
+          </div>
+        </div>
+        <div class="badge-item">
+          <i class="fas fa-lock"></i>
+          <div>
+            <b data-i18n="safe_pay">Безопасная оплата</b><span>100%</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 nikeuzz</p>
+        <a
+          href="https://t.me/shokirov7_7"
+          target="_blank"
+          class="footer-tg-link"
+          >@shokirov7_7</a
+        >
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
